@@ -143,4 +143,3 @@ export function disposeVrm(vrm: VRM): void {
 export function disposeVrmAsset(asset: AvatarVrmAsset): void {
   disposeVrm(asset.vrm);
 }
-

@@ -81,4 +81,3 @@ export async function getSharedAvatarClips({
   perModel.set(cacheKey, clips);
   return clips;
 }
-
