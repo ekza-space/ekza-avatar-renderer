@@ -164,3 +164,11 @@ disposeVrmAsset(asset);
 The local `assets-browser` app consumes this runtime for both interactive
 inspection and transparent thumbnail rendering. Rebuild its browser bundle
 with `npm run build` after changing the SDK.
+
+### Sprinting
+
+Pass `animState="run"` to AvatarModel for a sprint. An embedded run, running,
+sprint or sprinting clip takes priority. For walking avatars the renderer
+can also derive a shorter cycle with a wider arm and thigh swing from
+the embedded walk or the shared VRM walk. The original clip stays intact.
+An explicit `animation` selection still takes priority.

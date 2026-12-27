@@ -19,6 +19,7 @@ import {
   normalizeAvatarBounds,
   readEmbeddedAvatarHeightScale,
 } from "./normalization";
+import { runningClip } from "./locomotion";
 import { measureAvatarBounds } from "./bounds";
 import { mergeAvatarClips, useSharedAvatarClips } from "./sharedAnimations";
 
@@ -39,7 +40,7 @@ export function configureAvatarModelScene(
   });
 }
 
-export type AvatarAnimationState = "idle" | "walk";
+export type AvatarAnimationState = "idle" | "walk" | "run";
 
 export type AvatarModelProps = {
   url: string;
@@ -69,7 +70,7 @@ export type AvatarModelProps = {
 /**
  * Render one independent GLB/VRM avatar inside an existing R3F Canvas.
  * Space owns movement/physics; this component owns only model loading,
- * normalization, orientation and embedded idle/walk animations.
+ * normalization, orientation and locomotion animations.
  */
 export function AvatarModel({
   url,
@@ -138,6 +139,10 @@ export function AvatarModel({
     const requested = animation?.trim();
     if (requested?.toLowerCase() === "tpose") return null;
 
+    if (!requested && animState === "run") {
+      const clip = runningClip(animations, vrm?.humanoid);
+      if (clip) return mixer.clipAction(clip);
+    }
     const requestedName = requested || animState;
     const exact = actions[requestedName];
     if (exact) return exact;
@@ -148,7 +153,7 @@ export function AvatarModel({
         ([name]) => name.trim().toLowerCase() === normalizedName
       )?.[1] ?? null
     );
-  }, [actions, animState, animation]);
+  }, [actions, animState, animation, animations, mixer, vrm]);
 
   useEffect(
     () => () => {
